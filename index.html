@@ -15,7 +15,18 @@ const roster=[
 {id:'magnus',n:'매그너스',role:'중전사',hp:118,atk:13,pass:'강철 체력',pd:'최대 체력 +10',cards:[['풀 스윙',1,'dmg',17,'피해 17'],['방패 올리기',1,'guard',18,'방어도 18'],['강타',2,'weaken',20,'피해 20 및 약화'],['버티기',1,'heal',8,'체력 8 회복'],['대지 강타',2,'multi',25,'피해 25']]},
 {id:'haze',n:'헤이즈',role:'화력 지원',hp:80,atk:15,pass:'화력 집중',pd:'에너지 2 이상 공격 피해 +3',cards:[['속사',1,'multi',16,'피해 16'],['폭격',2,'burn',18,'피해 18 및 화상'],['탄약 보충',1,'energy',0,'에너지 +1'],['조준 사격',1,'mark',0,'표식 부여'],['화력 투사',2,'dmg',28,'피해 28']]}
 ];
-const portraitFiles={nadine:'images/characters/nadine.webp',hyunwoo:'images/characters/hyunwoo.webp',shoichi:'images/characters/shoichi.webp',rio:'images/characters/rio.webp',jackie:'images/characters/jackie.webp',sua:'images/characters/sua.webp',yuki:'images/characters/yuki.webp',adela:'images/characters/adela.webp',magnus:'images/characters/magnus.webp',haze:'images/characters/haze.webp'};const portrait=id=>portraitFiles[id]||'';const charPortrait=(id,cls='portrait')=>`<img class="${cls}" src="${portrait(id)}" alt="${roster.find(x=>x.id===id)?.n||'캐릭터'} 기본 외형" loading="lazy" referrerpolicy="no-referrer" onerror="this.removeAttribute('src');this.alt=this.alt.replace('기본 외형','이미지 준비 중');this.classList.add('img-failed')">`;const makeChar=id=>{let x=roster.find(c=>c.id===id);let bonus=x.pass==='강철 체력'?10:0;return {...x,h:x.hp+bonus,max:x.hp+bonus,guard:0,bleed:0,burn:0,mark:0,weak:0,combo:0,focus:0,counter:0,used:0,equip:{}}};
+const portraitFiles={
+  nadine:'nadine.webp',
+  hyunwoo:'hyunwoo.webp',
+  shoichi:'shoichi.webp',
+  rio:'rio.webp',
+  jackie:'jackie.webp',
+  sua:'sua.webp',
+  yuki:'yuki.webp',
+  adela:'adela.webp',
+  magnus:'magnus.webp',
+  haze:'haze.webp'
+  const charPortrait=(id,cls='portrait')=>`<img class="${cls}" src="${portrait(id)}" alt="${roster.find(x=>x.id===id)?.n||'캐릭터'} 기본 외형" loading="lazy" referrerpolicy="no-referrer" onerror="this.removeAttribute('src');this.alt=this.alt.replace('기본 외형','이미지 준비 중');this.classList.add('img-failed')">`;const makeChar=id=>{let x=roster.find(c=>c.id===id);let bonus=x.pass==='강철 체력'?10:0;return {...x,h:x.hp+bonus,max:x.hp+bonus,guard:0,bleed:0,burn:0,mark:0,weak:0,combo:0,focus:0,counter:0,used:0,equip:{}}};
 let S={stage:1,credits:60,party:[makeChar('nadine')],items:[],food:0,teamGuard:0,inShop:false,needRecruit:false,tab:'map',done:[],nodes:[],combat:false,enemy:[],hand:[],deck:[],discard:[],energy:3,turn:0,log:[],stock:[]};
 const types=[['⚔️','전투'],['🎁','보상'],['🏪','상점'],['👹','정예'],['👥','동료'],['🛏️','휴식'],['❔','사건']];const log=x=>{S.log.unshift(x);S.log=S.log.slice(0,24)};const alive=()=>S.party.filter(c=>c.h>0);const bar=(h,m,enemy=false)=>`<div class="bar ${enemy?'enemy':''}"><i style="width:${clamp(h/m*100,0,100)}%"></i></div>`;const item=()=>{let slot=pick(['머리','팔','몸','다리','무기']),rar=pick(['일반','고급','희귀','영웅']);return {n:pick(['전술 헬멧','전투 장갑','방탄 조끼','기동 부츠','정밀 무기']),slot,rar,p:{일반:2,고급:4,희귀:6,영웅:9}[rar]}};
 function weightedNode(){const r=Math.random();if(r<.02)return ['🎁','보상'];if(r<.07)return ['🛏️','휴식'];if(r<.19)return ['👥','동료'];if(r<.34)return ['🏪','상점'];if(r<.42)return ['❔','사건'];if(r<.52)return ['👹','정예'];return ['⚔️','전투'];}function nodes(){S.nodes=S.stage%10===0?[['👹','보스'],['👥','상대 팀']]:S.needRecruit?[weightedNode(),['👥','동료']]:[weightedNode(),weightedNode()];}nodes();
